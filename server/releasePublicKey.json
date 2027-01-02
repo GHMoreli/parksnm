@@ -1,0 +1,6 @@
+{
+  "algorithm": "ed25519",
+  "fingerprint": "e6f8c2d8a831b462",
+  "publicKeyHex": "50f81c2d872a3bf8e86c6f79f442ad56f6964603ad7dd80fcfcdfe5f7454c2ec",
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAUPgcLYcqO/jobG959EKtVvaWRgOtfdgPz83+X3RUwuw=\n-----END PUBLIC KEY-----\n"
+}

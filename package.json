@@ -1,0 +1,19 @@
+{
+  "name": "unm-olt-manager",
+  "version": "4.0.0",
+  "description": "ParksNM 4.0.0 — Final Open-Source Release (MIT) — Standalone GPON OLT Manager (SQLite WAL V5, 244 Themes, API v1)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "npm --prefix web run build",
+    "dev:server": "node server/index.js",
+    "dev:web": "npm --prefix web run dev"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^4.5.3",
+    "ssh2": "^1.16.0",
+    "ws": "^8.18.1"
+  }
+}

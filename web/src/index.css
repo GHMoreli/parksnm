@@ -1,0 +1,1133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pnm-bg: #12151c;
+  --pnm-desk: #08090c;
+  --pnm-toolbar: #171b24;
+  --pnm-header: #1f2532;
+  --pnm-fg: #f4efe8;
+  --pnm-muted: #9ea6b5;
+  --pnm-subtle: #687182;
+  --pnm-border: #242a36;
+  --pnm-border-strong: #3a4254;
+  --pnm-accent: #e8833a;
+  --pnm-accent-fg: #160b04;
+  --pnm-accent-soft: rgba(232, 131, 58, 0.14);
+  --pnm-accent-border: rgba(232, 131, 58, 0.50);
+  --pnm-link-line: rgba(232, 131, 58, 0.32);
+  --pnm-grid: rgba(232, 131, 58, 0.065);
+  --pnm-grid-major: rgba(232, 131, 58, 0.15);
+  --pnm-font-ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --pnm-font-mono: 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  --pnm-r-sm: 2px;
+  --pnm-r-md: 4px;
+  --pnm-r-lg: 5px;
+  --pnm-r-xl: 6px;
+
+  /* Full Semantic Token Layer */
+  --pnm-bg-canvas: var(--pnm-desk);
+  --pnm-bg-shell: #0d0f14;
+  --pnm-bg-surface: var(--pnm-bg);
+  --pnm-bg-elevated: var(--pnm-toolbar);
+  --pnm-bg-hover: var(--pnm-header);
+  --pnm-bg-selected: var(--pnm-accent-soft);
+  --pnm-border-subtle: rgba(232, 131, 58, 0.085);
+  --pnm-border-default: var(--pnm-border);
+  --pnm-border-focus: var(--pnm-accent-border);
+  --pnm-text-primary: var(--pnm-fg);
+  --pnm-text-secondary: var(--pnm-muted);
+  --pnm-text-muted: var(--pnm-subtle);
+  --pnm-text-mono: #ede5da;
+  --pnm-ok: #22c55e;
+  --pnm-ok-soft: rgba(34, 197, 94, 0.13);
+  --pnm-ok-border: rgba(34, 197, 94, 0.34);
+  --pnm-good: #38bdf8;
+  --pnm-good-soft: rgba(56, 189, 248, 0.13);
+  --pnm-good-border: rgba(56, 189, 248, 0.34);
+  --pnm-warn: #f59e0b;
+  --pnm-warn-soft: rgba(245, 158, 11, 0.13);
+  --pnm-warn-border: rgba(245, 158, 11, 0.34);
+  --pnm-critical: #f43f5e;
+  --pnm-critical-soft: rgba(244, 63, 94, 0.13);
+  --pnm-critical-border: rgba(244, 63, 94, 0.34);
+  --pnm-offline: #64748b;
+  --pnm-offline-soft: rgba(100, 116, 139, 0.13);
+
+  /* Tactile Motion & Responsive Geometry */
+  --pnm-ease: cubic-bezier(0.2, 0, 0, 1);
+  --pnm-dur-fast: 120ms;
+  --pnm-dur-med: 160ms;
+  --pnm-topbar-h: 38px;
+  --pnm-tabbar-h: 32px;
+  --pnm-subheader-h: 38px;
+  --pnm-statusbar-h: 26px;
+  --pnm-sidebar-w: 220px;
+  --pnm-inspector-w: 284px;
+}
+
+@layer base {
+  body {
+    font-family: var(--pnm-font-ui);
+    background-color: var(--pnm-bg-canvas);
+    color: var(--pnm-text-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .pnm-num,
+  .font-mono,
+  table td,
+  table th,
+  code,
+  pre,
+  kbd {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono,
+  code,
+  pre,
+  kbd {
+    font-family: var(--pnm-font-mono);
+  }
+
+  select option {
+    background-color: var(--pnm-bg-surface);
+    color: var(--pnm-text-primary);
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 1.5px solid var(--pnm-accent);
+    outline-offset: 1px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pnm-border-default) var(--pnm-bg-canvas);
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--pnm-bg-canvas);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--pnm-border-default);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--pnm-border-strong);
+  }
+}
+
+/* =========================================================
+   Precision Tactile Interaction & Motion Primitives
+   ========================================================= */
+@keyframes pnm-led-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes pnm-shimmer {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes pnm-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pnm-drawer-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pnm-drawer-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.pnm-led-pulse {
+  animation: pnm-led-pulse 2.2s ease-in-out infinite;
+}
+
+.pnm-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--pnm-bg-surface) 20%,
+    var(--pnm-bg-elevated) 50%,
+    var(--pnm-bg-surface) 80%
+  );
+  background-size: 220% 100%;
+  animation: pnm-shimmer 1.35s linear infinite;
+}
+
+.pnm-toast-enter {
+  animation: pnm-toast-in 150ms var(--pnm-ease) both;
+}
+
+.pnm-drawer-left {
+  animation: pnm-drawer-in-left 150ms var(--pnm-ease) both;
+}
+
+.pnm-drawer-right {
+  animation: pnm-drawer-in-right 150ms var(--pnm-ease) both;
+}
+
+.pnm-btn,
+.pnm-pill,
+.pnm-slot,
+.pnm-card-interactive,
+.pnm-row-interactive,
+.pnm-tab,
+.pnm-subtab {
+  transition:
+    background-color var(--pnm-dur-fast) var(--pnm-ease),
+    border-color var(--pnm-dur-fast) var(--pnm-ease),
+    color var(--pnm-dur-fast) var(--pnm-ease),
+    box-shadow var(--pnm-dur-med) var(--pnm-ease),
+    transform var(--pnm-dur-fast) var(--pnm-ease),
+    opacity var(--pnm-dur-fast) var(--pnm-ease);
+}
+
+.pnm-btn {
+  background-color: var(--pnm-bg-elevated);
+  border: 1px solid var(--pnm-border-default);
+  color: var(--pnm-text-primary);
+  border-radius: var(--pnm-r-md);
+}
+
+.pnm-btn:hover:not(:disabled) {
+  background-color: var(--pnm-bg-hover);
+  border-color: var(--pnm-border-strong);
+}
+
+.pnm-btn-primary {
+  background-color: var(--pnm-accent);
+  border: 1px solid var(--pnm-accent);
+  color: var(--pnm-accent-fg);
+  border-radius: var(--pnm-r-md);
+  font-weight: 600;
+}
+
+.pnm-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow: 0 0 0 1px var(--pnm-accent-border);
+}
+
+.pnm-btn:active:not(:disabled),
+.pnm-btn-primary:active:not(:disabled),
+.pnm-pill:active:not(:disabled),
+.pnm-slot:active:not(:disabled),
+.pnm-tab:active,
+.pnm-subtab:active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.pnm-slot {
+  background-color: var(--pnm-bg-canvas);
+  border: 1px solid var(--pnm-border-default);
+  border-radius: var(--pnm-r-sm);
+}
+
+.pnm-slot:hover:not(:disabled) {
+  background-color: var(--pnm-bg-elevated);
+  border-color: var(--pnm-border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.pnm-card-interactive {
+  background-color: var(--pnm-bg-surface);
+  border: 1px solid var(--pnm-border-default);
+  border-radius: var(--pnm-r-lg);
+}
+
+.pnm-card-interactive:hover {
+  background-color: var(--pnm-bg-elevated);
+  border-color: var(--pnm-border-strong);
+}
+
+.pnm-row-interactive:hover {
+  background-color: var(--pnm-bg-elevated);
+}
+
+.pnm-surface {
+  background-color: var(--pnm-bg-surface);
+  border: 1px solid var(--pnm-border-default);
+}
+
+.pnm-shell {
+  background-color: var(--pnm-bg-shell);
+  border-color: var(--pnm-border-subtle);
+}
+
+.pnm-toolbar-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.pnm-toolbar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================
+   Canvas Patterns (per-theme topology backdrop)
+   ========================================================= */
+.oled-grid-bg {
+  background-color: var(--pnm-bg-canvas);
+  background-image:
+    radial-gradient(circle, var(--pnm-grid) 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+}
+
+html[data-canvas="dots"] .oled-grid-bg {
+  background-color: var(--pnm-bg-canvas);
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--pnm-accent-soft), transparent 55%),
+    radial-gradient(circle, var(--pnm-grid) 1.1px, transparent 1.1px);
+  background-size: 100% 100%, 20px 20px;
+}
+
+html[data-canvas="blueprint"] .oled-grid-bg {
+  background-color: var(--pnm-bg-canvas);
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--pnm-accent-soft), transparent 60%),
+    linear-gradient(to right, var(--pnm-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pnm-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--pnm-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pnm-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+
+html[data-canvas="crosshair"] .oled-grid-bg {
+  background-color: var(--pnm-bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--pnm-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pnm-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--pnm-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pnm-grid) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+}
+
+html[data-canvas="scanlines"] .oled-grid-bg {
+  background-color: var(--pnm-bg-canvas);
+  background-image:
+    radial-gradient(ellipse at 50% 35%, var(--pnm-accent-soft), transparent 68%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      var(--pnm-grid) 2px,
+      var(--pnm-grid) 3px
+    );
+  background-size: 100% 100%, 100% 3px;
+}
+
+html[data-canvas="paper"] .oled-grid-bg {
+  background-color: var(--pnm-bg-canvas);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 36%, rgba(0, 0, 0, 0.025)),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      var(--pnm-grid) 27px,
+      var(--pnm-grid) 28px
+    );
+  background-size: 100% 100%, 100% 28px;
+}
+
+html[data-canvas="bevel"] .oled-grid-bg {
+  background-color: var(--pnm-bg-canvas);
+  background-image: radial-gradient(circle, var(--pnm-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+html[data-canvas="grid"] .oled-grid-bg {
+  background-color: var(--pnm-bg-canvas);
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--pnm-accent-soft), transparent 55%),
+    linear-gradient(to right, var(--pnm-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pnm-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* =========================================================
+   Universal ParksNM Theme Engine (applies to ALL 57 themes)
+   ========================================================= */
+html[data-theme] body,
+html[data-theme] .bg-black,
+html[data-theme] .bg-zinc-950,
+html[data-theme] .bg-zinc-950\/20,
+html[data-theme] .bg-zinc-950\/30,
+html[data-theme] .bg-zinc-950\/40,
+html[data-theme] .bg-zinc-950\/50,
+html[data-theme] .bg-zinc-950\/60,
+html[data-theme] .bg-zinc-950\/70,
+html[data-theme] .bg-zinc-950\/80,
+html[data-theme] .bg-zinc-950\/85,
+html[data-theme] .bg-zinc-950\/90,
+html[data-theme] .bg-black\/25:not(.fixed),
+html[data-theme] .bg-black\/35:not(.fixed),
+html[data-theme] .bg-black\/40:not(.fixed),
+html[data-theme] .bg-black\/45:not(.fixed),
+html[data-theme] .bg-black\/50:not(.fixed),
+html[data-theme] .bg-black\/60:not(.fixed),
+html[data-theme] .bg-black\/70:not(.fixed),
+html[data-theme] .bg-black\/80:not(.fixed),
+html[data-theme] .bg-black\/90:not(.fixed) {
+  background-color: var(--pnm-bg-canvas) !important;
+}
+
+/* Modal backdrops remain clean translucent scrims without software blur overhead */
+html[data-theme] .fixed.bg-black\/70,
+html[data-theme] .fixed.bg-black\/75,
+html[data-theme] .fixed.bg-black\/80,
+html[data-theme] .fixed.bg-black\/85,
+html[data-theme] .fixed.bg-black\/90,
+html[data-theme] .fixed.bg-black\/95 {
+  background-color: rgba(4, 6, 10, 0.78) !important;
+}
+
+html.theme-light .fixed.bg-black\/70,
+html.theme-light .fixed.bg-black\/75,
+html.theme-light .fixed.bg-black\/80,
+html.theme-light .fixed.bg-black\/85,
+html.theme-light .fixed.bg-black\/90,
+html.theme-light .fixed.bg-black\/95 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+/* Panels & Secondary Surfaces */
+html[data-theme] .bg-\[\#09090b\],
+html[data-theme] .bg-\[\#050507\],
+html[data-theme] .bg-\[\#0c0e12\],
+html[data-theme] .bg-\[\#0d1016\],
+html[data-theme] .bg-\[\#0a0d12\] {
+  background-color: var(--pnm-bg-surface) !important;
+}
+
+/* Toolbars, Hover States & Active Containers */
+html[data-theme] .bg-\[\#111113\],
+html[data-theme] .bg-\[\#12161f\],
+html[data-theme] .bg-zinc-900,
+html[data-theme] .bg-zinc-900\/40,
+html[data-theme] .bg-zinc-900\/50,
+html[data-theme] .bg-zinc-900\/60,
+html[data-theme] .bg-zinc-900\/70,
+html[data-theme] .bg-zinc-900\/75,
+html[data-theme] .bg-zinc-900\/80,
+html[data-theme] .bg-zinc-900\/90,
+html[data-theme] .hover\:bg-zinc-900:hover,
+html[data-theme] .hover\:bg-zinc-900\/40:hover,
+html[data-theme] .hover\:bg-zinc-900\/50:hover,
+html[data-theme] .hover\:bg-zinc-900\/60:hover,
+html[data-theme] .hover\:bg-zinc-900\/70:hover,
+html[data-theme] .hover\:bg-zinc-900\/80:hover {
+  background-color: var(--pnm-bg-elevated) !important;
+}
+
+html[data-theme] .bg-zinc-800,
+html[data-theme] .bg-zinc-800\/70,
+html[data-theme] .bg-zinc-800\/80,
+html[data-theme] .hover\:bg-zinc-800:hover,
+html[data-theme] .hover\:bg-zinc-800\/80:hover,
+html[data-theme] .hover\:bg-zinc-700:hover {
+  background-color: var(--pnm-bg-hover) !important;
+}
+
+/* Primary Accent Actions */
+html[data-theme] .bg-zinc-100,
+html[data-theme] .bg-zinc-100.text-black,
+html[data-theme] .bg-zinc-200 {
+  background-color: var(--pnm-accent) !important;
+  color: var(--pnm-accent-fg) !important;
+}
+
+html[data-theme] .hover\:bg-white:hover {
+  background-color: var(--pnm-accent) !important;
+  color: var(--pnm-accent-fg) !important;
+  filter: brightness(1.06);
+}
+
+/* Borders & Dividers */
+html[data-theme] .border-zinc-900,
+html[data-theme] .border-zinc-900\/70,
+html[data-theme] .border-zinc-900\/80,
+html[data-theme] .border-zinc-800,
+html[data-theme] .border-zinc-800\/40,
+html[data-theme] .border-zinc-800\/50,
+html[data-theme] .border-zinc-800\/60,
+html[data-theme] .border-zinc-800\/70,
+html[data-theme] .border-zinc-800\/80,
+html[data-theme] .border-zinc-800\/90,
+html[data-theme] .border-white\/10,
+html[data-theme] .border-white\/5,
+html[data-theme] .divide-zinc-900 > :not([hidden]) ~ :not([hidden]),
+html[data-theme] .divide-zinc-800 > :not([hidden]) ~ :not([hidden]),
+html[data-theme] .divide-zinc-800\/60 > :not([hidden]) ~ :not([hidden]),
+html[data-theme] .divide-zinc-800\/70 > :not([hidden]) ~ :not([hidden]),
+html[data-theme] .divide-zinc-800\/80 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--pnm-border-default) !important;
+}
+
+html[data-theme] .border-zinc-700,
+html[data-theme] .border-zinc-600,
+html[data-theme] .border-zinc-400,
+html[data-theme] .border-zinc-300,
+html[data-theme] .hover\:border-zinc-700:hover,
+html[data-theme] .hover\:border-zinc-600:hover,
+html[data-theme] .focus\:border-zinc-600:focus {
+  border-color: var(--pnm-border-strong) !important;
+}
+
+/* Typography Hierarchy */
+html[data-theme] .text-zinc-100,
+html[data-theme] .text-zinc-200,
+html[data-theme] .text-white:not(.bg-zinc-100):not(.pnm-keep-white):not(.pnm-btn-primary),
+html[data-theme] .hover\:text-white:hover,
+html[data-theme] .hover\:text-zinc-100:hover,
+html[data-theme] .hover\:text-zinc-200:hover {
+  color: var(--pnm-text-primary) !important;
+}
+
+html[data-theme] .text-zinc-300,
+html[data-theme] .text-zinc-400,
+html[data-theme] .hover\:text-zinc-300:hover {
+  color: var(--pnm-text-secondary) !important;
+}
+
+html[data-theme] .text-zinc-500,
+html[data-theme] .text-zinc-600,
+html[data-theme] .text-zinc-700 {
+  color: var(--pnm-text-muted) !important;
+}
+
+html[data-theme] ::placeholder {
+  color: var(--pnm-text-muted) !important;
+  opacity: 0.85;
+}
+
+/* Dynamic Corner Geometry (never override .rounded-full or [data-preview-radius]) */
+html[data-theme] .rounded:not([data-preview-radius]) {
+  border-radius: var(--pnm-r-sm) !important;
+}
+
+html[data-theme] .rounded-md:not([data-preview-radius]) {
+  border-radius: var(--pnm-r-md) !important;
+}
+
+html[data-theme] .rounded-lg:not([data-preview-radius]) {
+  border-radius: var(--pnm-r-lg) !important;
+}
+
+html[data-theme] .rounded-xl:not([data-preview-radius]) {
+  border-radius: var(--pnm-r-xl) !important;
+}
+
+/* =========================================================
+   Semantic Chrome Classes & Chrome Physics
+   ========================================================= */
+.pnm-menubar {
+  background-color: var(--pnm-bg-surface) !important;
+  border-bottom: 1px solid var(--pnm-border-default) !important;
+}
+
+.pnm-tabstrip {
+  background-color: var(--pnm-bg-shell) !important;
+  border-bottom: 1px solid var(--pnm-border-default) !important;
+}
+
+.pnm-tab {
+  border-bottom: 2px solid transparent !important;
+  border-radius: var(--pnm-r-md) var(--pnm-r-md) 0 0 !important;
+}
+
+.pnm-tab-active {
+  background-color: var(--pnm-bg-surface) !important;
+  color: var(--pnm-text-primary) !important;
+  border-color: var(--pnm-border-default) !important;
+  border-bottom: 2px solid var(--pnm-accent) !important;
+  margin-bottom: -1px;
+}
+
+.pnm-subtab {
+  border-bottom: 2px solid transparent;
+  color: var(--pnm-text-secondary);
+}
+
+.pnm-subtab:hover {
+  color: var(--pnm-text-primary);
+}
+
+.pnm-subtab-active {
+  color: var(--pnm-text-primary) !important;
+  border-bottom: 2px solid var(--pnm-accent) !important;
+}
+
+.pnm-tree-selected {
+  background-color: var(--pnm-bg-selected) !important;
+  border-color: var(--pnm-border-focus) !important;
+  border-left: 2px solid var(--pnm-accent) !important;
+  color: var(--pnm-text-primary) !important;
+}
+
+.pnm-olt-card-selected {
+  border-color: var(--pnm-accent) !important;
+  box-shadow: 0 0 0 1px var(--pnm-accent-border), 0 8px 22px -10px rgba(0, 0, 0, 0.48) !important;
+}
+
+.pnm-statusbar {
+  background-color: var(--pnm-bg-shell) !important;
+  border-top: 1px solid var(--pnm-border-default) !important;
+}
+
+.pnm-statusbar-tab-active {
+  background-color: var(--pnm-bg-hover) !important;
+  color: var(--pnm-text-primary) !important;
+  border-bottom: 2px solid var(--pnm-accent) !important;
+}
+
+/* Precision anodized chrome */
+html[data-chrome="precision"] .pnm-menubar {
+  border-top: 1px solid var(--pnm-accent-border);
+}
+
+html[data-chrome="precision"] .pnm-olt-card,
+html[data-chrome="precision"] .pnm-hub-node {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+html.theme-light[data-chrome="precision"] .pnm-olt-card,
+html.theme-light[data-chrome="precision"] .pnm-hub-node {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+html[data-chrome="precision"] table tbody tr:nth-child(even) {
+  background-color: rgba(128, 128, 128, 0.022);
+}
+
+/* Industrial Bevel 3D chrome */
+html[data-chrome="bevel"] .pnm-menubar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+html[data-chrome="bevel"] .pnm-olt-card,
+html[data-chrome="bevel"] .pnm-hub-node,
+html[data-chrome="bevel"] .pnm-tab-active {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08), inset -1px -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+html.theme-light[data-chrome="bevel"] .pnm-menubar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+}
+
+html.theme-light[data-chrome="bevel"] .pnm-olt-card,
+html.theme-light[data-chrome="bevel"] .pnm-hub-node,
+html.theme-light[data-chrome="bevel"] .pnm-tab-active {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.65), inset -1px -1px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* Terminal / Oscilloscope Phosphor chrome */
+html[data-chrome="terminal"] .pnm-menubar {
+  border-top: 2px solid var(--pnm-accent);
+}
+
+html[data-chrome="terminal"] .pnm-brand-title,
+html[data-chrome="terminal"] .pnm-tab-active {
+  text-shadow: 0 0 8px var(--pnm-accent-border);
+}
+
+html[data-chrome="terminal"] .pnm-olt-card-selected {
+  box-shadow: 0 0 0 1px var(--pnm-accent), 0 0 16px -4px var(--pnm-accent-border) !important;
+}
+
+html[data-chrome="terminal"] table thead th {
+  letter-spacing: 0.03em;
+}
+
+/* Editorial / Paper chrome */
+html[data-chrome="editorial"] .pnm-menubar {
+  border-top: 2px solid var(--pnm-accent);
+}
+
+html[data-chrome="editorial"] .pnm-olt-card,
+html[data-chrome="editorial"] .pnm-hub-node {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+html[data-chrome="editorial"] table thead th {
+  border-bottom: 1.5px solid var(--pnm-border-strong) !important;
+}
+
+/* =========================================================
+   Readable Semantic Badges & Status Colors on Light Themes
+   ========================================================= */
+html.theme-light .text-emerald-200,
+html.theme-light .text-emerald-300,
+html.theme-light .text-emerald-300\/90,
+html.theme-light .text-emerald-400 {
+  color: var(--pnm-ok) !important;
+}
+
+html.theme-light .bg-emerald-950\/20,
+html.theme-light .bg-emerald-950\/25,
+html.theme-light .bg-emerald-950\/30,
+html.theme-light .bg-emerald-950\/40,
+html.theme-light .bg-emerald-500\/10,
+html.theme-light .bg-emerald-500\/15,
+html.theme-light .bg-emerald-500\/20 {
+  background-color: var(--pnm-ok-soft) !important;
+}
+
+html.theme-light .border-emerald-900,
+html.theme-light .border-emerald-900\/60,
+html.theme-light .border-emerald-500\/25 {
+  border-color: var(--pnm-ok-border) !important;
+}
+
+html.theme-light .text-amber-200,
+html.theme-light .text-amber-300,
+html.theme-light .text-amber-300\/80,
+html.theme-light .text-amber-400 {
+  color: var(--pnm-warn) !important;
+}
+
+html.theme-light .bg-amber-950\/20,
+html.theme-light .bg-amber-950\/30,
+html.theme-light .bg-amber-950\/35,
+html.theme-light .bg-amber-950\/60,
+html.theme-light .bg-amber-500\/10,
+html.theme-light .bg-amber-500\/15,
+html.theme-light .bg-amber-500\/20 {
+  background-color: var(--pnm-warn-soft) !important;
+}
+
+html.theme-light .border-amber-900,
+html.theme-light .border-amber-900\/50,
+html.theme-light .border-amber-900\/60,
+html.theme-light .border-amber-700\/50,
+html.theme-light .border-amber-800\/80,
+html.theme-light .border-amber-500\/35 {
+  border-color: var(--pnm-warn-border) !important;
+}
+
+html.theme-light .text-rose-200,
+html.theme-light .text-rose-300,
+html.theme-light .text-rose-300\/90,
+html.theme-light .text-rose-400 {
+  color: var(--pnm-critical) !important;
+}
+
+html.theme-light .bg-rose-950\/20,
+html.theme-light .bg-rose-950\/25,
+html.theme-light .bg-rose-950\/30,
+html.theme-light .bg-rose-950\/35,
+html.theme-light .bg-rose-950\/40,
+html.theme-light .bg-rose-950\/50,
+html.theme-light .bg-rose-950\/60,
+html.theme-light .bg-rose-950\/70,
+html.theme-light .bg-rose-500\/10,
+html.theme-light .bg-rose-500\/15,
+html.theme-light .bg-rose-500\/20 {
+  background-color: var(--pnm-critical-soft) !important;
+}
+
+html.theme-light .border-rose-900,
+html.theme-light .border-rose-900\/50,
+html.theme-light .border-rose-900\/60,
+html.theme-light .border-rose-900\/80 {
+  border-color: var(--pnm-critical-border) !important;
+}
+
+html.theme-light .text-sky-200,
+html.theme-light .text-sky-300,
+html.theme-light .text-sky-400 {
+  color: var(--pnm-good) !important;
+}
+
+html.theme-light .bg-sky-950\/20,
+html.theme-light .bg-sky-950\/25,
+html.theme-light .bg-sky-950\/30,
+html.theme-light .bg-sky-950\/35,
+html.theme-light .bg-sky-500\/10,
+html.theme-light .bg-sky-500\/15,
+html.theme-light .bg-sky-500\/20 {
+  background-color: var(--pnm-good-soft) !important;
+}
+
+html.theme-light .border-sky-800\/60,
+html.theme-light .border-sky-500\/20,
+html.theme-light .border-sky-500\/35 {
+  border-color: var(--pnm-good-border) !important;
+}
+
+html.theme-light .text-purple-200,
+html.theme-light .text-purple-300,
+html.theme-light .text-purple-400 {
+  color: #6d28d9 !important;
+}
+
+html.theme-light .bg-purple-950\/25,
+html.theme-light .bg-purple-500\/15 {
+  background-color: rgba(124, 58, 237, 0.12) !important;
+}
+
+/* Marca oficial ParksNM adaptativa em temas claros */
+html.theme-light .pnm-brand-mark {
+  opacity: 0.96;
+}
+
+/* Fix global para divisórias em tabelas (evita linhas brancas do Tailwind Preflight) */
+html[data-theme] .divide-y > :not([hidden]) ~ :not([hidden]),
+html[data-theme] .divide-x > :not([hidden]) ~ :not([hidden]),
+html[data-theme] .divide-zinc-900 > :not([hidden]) ~ :not([hidden]),
+html[data-theme] .divide-zinc-900\/90 > :not([hidden]) ~ :not([hidden]),
+html[data-theme] .divide-zinc-800\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--pnm-border-subtle) !important;
+}
+
+/* Polimento assinatura exclusivo: Obsidiana & Cobre */
+html[data-theme='Parks_Atelier'] .pnm-topbar {
+  background: linear-gradient(180deg, rgba(232, 131, 58, 0.045) 0%, rgba(13, 15, 20, 0) 100%), var(--pnm-bg-shell);
+  box-shadow: inset 0 -1px 0 rgba(232, 131, 58, 0.14);
+}
+
+html[data-theme='Parks_Atelier'] .pnm-tab-active {
+  box-shadow: inset 0 2px 0 var(--pnm-accent), 0 0 12px rgba(232, 131, 58, 0.08);
+}
+
+html[data-theme='Parks_Atelier'] .pnm-slot-active {
+  box-shadow: 0 0 0 1px var(--pnm-accent-border), 0 0 14px rgba(232, 131, 58, 0.14);
+}
+
+html[data-theme='Parks_Atelier'] .pnm-btn-primary {
+  background: linear-gradient(180deg, #ef914d 0%, #dc742c 100%);
+  border-color: #f19b5c;
+  color: #160a03;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 6px rgba(232, 131, 58, 0.22);
+}
+
+html[data-theme='Parks_Atelier'] .pnm-canvas-bg {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 50% 0%, rgba(232, 131, 58, 0.055) 0%, transparent 70%),
+    radial-gradient(var(--pnm-grid) 1px, transparent 1px);
+}
+
+/* Polimento assinatura exclusivo: TurboX Dark & TurboX Light */
+html[data-theme='TurboX_Dark'] .pnm-topbar {
+  background: linear-gradient(90deg, rgba(255, 106, 0, 0.09) 0%, rgba(0, 212, 255, 0.04) 55%, rgba(9, 11, 16, 0) 100%), var(--pnm-bg-shell);
+  box-shadow: inset 0 -1px 0 rgba(255, 106, 0, 0.22);
+}
+
+html[data-theme='TurboX_Dark'] .pnm-tab-active {
+  box-shadow: inset 0 2px 0 var(--pnm-accent), 0 0 14px rgba(255, 106, 0, 0.16);
+}
+
+html[data-theme='TurboX_Dark'] .pnm-slot-active {
+  box-shadow: 0 0 0 1px rgba(255, 106, 0, 0.55), 0 0 14px rgba(0, 212, 255, 0.18);
+}
+
+html[data-theme='TurboX_Dark'] .pnm-btn-primary {
+  background: linear-gradient(180deg, #ff7e24 0%, #ea580c 100%);
+  border-color: #ff9447;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 10px rgba(255, 106, 0, 0.28);
+}
+
+html[data-theme='TurboX_Light'] .pnm-topbar {
+  background: linear-gradient(90deg, rgba(234, 88, 12, 0.08) 0%, rgba(2, 132, 199, 0.05) 60%, rgba(255, 255, 255, 0) 100%), var(--pnm-bg-shell);
+  box-shadow: inset 0 -1px 0 rgba(234, 88, 12, 0.20);
+}
+
+html[data-theme='TurboX_Light'] .pnm-tab-active {
+  box-shadow: inset 0 2px 0 var(--pnm-accent), 0 1px 8px rgba(234, 88, 12, 0.14);
+}
+
+html[data-theme='TurboX_Light'] .pnm-btn-primary {
+  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+  border-color: #fb923c;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 6px rgba(234, 88, 12, 0.22);
+}
+
+/* Animações sutis por perfil temático (GPU-composited, leves) */
+@keyframes pnm-scanline-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 0 24px;
+  }
+}
+
+@keyframes pnm-hub-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px var(--pnm-border-strong), 0 0 10px var(--pnm-accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 1px var(--pnm-accent-border), 0 0 18px var(--pnm-accent-soft);
+  }
+}
+
+@keyframes pnm-terminal-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 -1px 0 var(--pnm-border-subtle);
+  }
+  50% {
+    box-shadow: inset 0 -1px 0 var(--pnm-accent-border);
+  }
+}
+
+.pnm-hub-node {
+  animation: pnm-hub-breathe 3.6s ease-in-out infinite;
+}
+
+html[data-chrome='terminal'] .pnm-topbar {
+  animation: pnm-terminal-glow 3.4s ease-in-out infinite;
+}
+
+html[data-canvas='scanlines'] .oled-grid-bg {
+  animation: pnm-scanline-drift 6s linear infinite;
+}
+
+.pnm-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.pnm-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mapeamento semântico de acento do tema sobre classes utilitárias legadas */
+html[data-theme] .text-\[\#e07a3f\] {
+  color: var(--pnm-accent) !important;
+}
+
+html[data-theme] .bg-\[\#e07a3f\] {
+  background-color: var(--pnm-accent) !important;
+}
+
+html[data-theme] .bg-\[\#e07a3f\].text-white {
+  color: var(--pnm-accent-fg) !important;
+}
+
+html[data-theme] .bg-\[\#e07a3f\]\/10,
+html[data-theme] .bg-\[\#e07a3f\]\/15,
+html[data-theme] .bg-\[\#e07a3f\]\/20 {
+  background-color: var(--pnm-accent-soft) !important;
+}
+
+html[data-theme] .border-\[\#e07a3f\],
+html[data-theme] .border-\[\#e07a3f\]\/40,
+html[data-theme] .border-\[\#e07a3f\]\/45,
+html[data-theme] .border-\[\#e07a3f\]\/60 {
+  border-color: var(--pnm-accent-border) !important;
+}
+
+html[data-theme] .border-t-\[\#e07a3f\] {
+  border-top-color: var(--pnm-accent) !important;
+}
+
+html[data-theme] .accent-\[\#e07a3f\] {
+  accent-color: var(--pnm-accent) !important;
+}
+
+html[data-theme] .focus\:border-\[\#e07a3f\]:focus {
+  border-color: var(--pnm-accent) !important;
+}
+
+/* =========================================================
+   Multi-Resolution Adaptive Rules
+   - 1920x540 (low-height ultrawide / compact vertical)
+   - 960x1080 & 1080x1920 (half-width / tall screens)
+   - 540x1920 (narrow portrait strip)
+   ========================================================= */
+@media (max-height: 620px) {
+  :root {
+    --pnm-topbar-h: 32px;
+    --pnm-tabbar-h: 28px;
+    --pnm-subheader-h: 32px;
+    --pnm-statusbar-h: 22px;
+  }
+
+  .pnm-compact-y {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+
+  .pnm-modal-box {
+    max-height: calc(100vh - 16px) !important;
+  }
+
+  .pnm-dropdown-clamp {
+    max-height: calc(100vh - 44px) !important;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 1120px) {
+  :root {
+    --pnm-sidebar-w: 228px;
+    --pnm-inspector-w: 276px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --pnm-topbar-h: 36px;
+    --pnm-tabbar-h: 30px;
+    --pnm-statusbar-h: 24px;
+  }
+
+  .pnm-modal-box {
+    width: calc(100vw - 12px) !important;
+    max-width: calc(100vw - 12px) !important;
+    max-height: calc(100vh - 12px) !important;
+  }
+
+  table th,
+  table td {
+    white-space: nowrap;
+  }
+}
+
+/* Fluxo figurativo de pacotes ópticos nos cabos da topologia (48 = 2x periodo 24px -> loop continuo sem salto) */
+@keyframes pnm-cable-flow-kf {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pnm-cable-pulse-kf {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pnm-cable-flow {
+  animation: pnm-cable-flow-kf 2.1s linear infinite;
+}
+
+.pnm-cable-flow-pulse {
+  animation: pnm-cable-pulse-kf 1.5s linear infinite;
+}
+
+/* Suspende transições simultâneas durante troca instantânea de tema */
+html.pnm-theme-switching *,
+html.pnm-theme-switching *::before,
+html.pnm-theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.pnm-view-pane {
+  contain: layout style;
+}
+
+/* Controles de tamanho rigorosamente uniforme e toolbars responsivas sem corte */
+.pnm-ctrl-sm {
+  height: 28px;
+  min-height: 28px;
+  max-height: 28px;
+  padding: 0 10px;
+  font-size: 11px;
+  line-height: 1;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pnm-ctrl-md {
+  height: 32px;
+  min-height: 32px;
+  max-height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 1;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pnm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Consumo zero de GPU/CPU quando minimizado ou em segundo plano */
+html[data-doc-hidden='1'] *,
+html[data-doc-hidden='1'] *::before,
+html[data-doc-hidden='1'] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}

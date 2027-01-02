@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="$(var.ProductName)"
+    Manufacturer="ParksNM"
+    Version="$(var.ProductVersion)"
+    UpgradeCode="$(var.UpgradeCode)"
+    Scope="perMachine"
+    Language="1046">
+
+    <SummaryInformation Description="$(var.ProductDescription)" />
+    <MajorUpgrade
+      DowngradeErrorMessage="Uma versão mais recente do [ProductName] já está instalada."
+      AllowSameVersionUpgrades="yes" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Property Id="SERVER_URL" Secure="yes" />
+
+    <Icon Id="ParksIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="ParksIcon.ico" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="$(var.InstallDirName)" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ParksMenuFolder" Name="ParksNM" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="*">
+        <File Id="AppExe" Source="$(var.ExeSource)" KeyPath="yes" />
+        <Shortcut
+          Id="StartMenuShortcut"
+          Directory="ParksMenuFolder"
+          Name="$(var.ProductName)"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="ParksIcon.ico"
+          Advertise="no" />
+        <Shortcut
+          Id="DesktopShortcut"
+          Directory="DesktopFolder"
+          Name="$(var.ProductName)"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="ParksIcon.ico"
+          Advertise="no" />
+        <?if $(var.Role) = "server" ?>
+          <Shortcut
+            Id="StartMenuHeadlessShortcut"
+            Directory="ParksMenuFolder"
+            Name="ParksNM Server (Segundo Plano)"
+            Arguments="--headless"
+            WorkingDirectory="INSTALLFOLDER"
+            Icon="ParksIcon.ico"
+            Advertise="no" />
+        <?endif ?>
+      </Component>
+
+      <Component Id="RoleMarker" Guid="*">
+        <File Id="RoleTxtFile" Name="role.txt" Source="$(var.RoleFileSource)" KeyPath="yes" />
+      </Component>
+
+      <Component Id="MenuFolderCleanup" Directory="ParksMenuFolder" Guid="*">
+        <RemoveFolder Id="RemoveParksMenuFolder" On="uninstall" />
+        <RegistryValue
+          Root="HKLM"
+          Key="Software\ParksNM\$(var.Role)"
+          Name="MenuFolderInstalled"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <CustomAction
+      Id="WriteClusterConfig"
+      Directory="System64Folder"
+      ExeCommand='[System64Folder]WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command "Set-Content -LiteralPath &apos;[INSTALLFOLDER]cluster.json&apos; -Value (ConvertTo-Json @{primaryServerUrl=&apos;[SERVER_URL]&apos;}) -Encoding UTF8"'
+      Execute="deferred"
+      Impersonate="no"
+      Return="ignore" />
+
+    <?if $(var.Role) != "client" ?>
+      <CustomAction
+        Id="DelFirewallTcp18200"
+        Directory="System64Folder"
+        ExeCommand='[System64Folder]netsh.exe advfirewall firewall delete rule name="ParksNM $(var.Role) LAN (TCP 18200)"'
+        Execute="deferred"
+        Impersonate="no"
+        Return="ignore" />
+      <CustomAction
+        Id="DelFirewallUdp18201"
+        Directory="System64Folder"
+        ExeCommand='[System64Folder]netsh.exe advfirewall firewall delete rule name="ParksNM $(var.Role) Discovery (UDP 18201)"'
+        Execute="deferred"
+        Impersonate="no"
+        Return="ignore" />
+      <CustomAction
+        Id="OpenFirewallTcp18200"
+        Directory="System64Folder"
+        ExeCommand='[System64Folder]netsh.exe advfirewall firewall add rule name="ParksNM $(var.Role) LAN (TCP 18200)" dir=in action=allow protocol=TCP localport=18200 profile=any'
+        Execute="deferred"
+        Impersonate="no"
+        Return="ignore" />
+      <CustomAction
+        Id="OpenFirewallUdp18201"
+        Directory="System64Folder"
+        ExeCommand='[System64Folder]netsh.exe advfirewall firewall add rule name="ParksNM $(var.Role) Discovery (UDP 18201)" dir=in action=allow protocol=UDP localport=18201 profile=any'
+        Execute="deferred"
+        Impersonate="no"
+        Return="ignore" />
+    <?endif ?>
+
+    <InstallExecuteSequence>
+      <Custom Action="WriteClusterConfig" Before="InstallFinalize" Condition='NOT REMOVE="ALL" AND SERVER_URL' />
+      <?if $(var.Role) != "client" ?>
+        <Custom Action="DelFirewallTcp18200" Before="OpenFirewallTcp18200" />
+        <Custom Action="DelFirewallUdp18201" Before="OpenFirewallUdp18201" />
+        <Custom Action="OpenFirewallTcp18200" Before="InstallFinalize" Condition='NOT REMOVE="ALL"' />
+        <Custom Action="OpenFirewallUdp18201" Before="InstallFinalize" Condition='NOT REMOVE="ALL"' />
+      <?endif ?>
+    </InstallExecuteSequence>
+
+    <Feature Id="MainFeature" Title="$(var.ProductName)" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+    </Feature>
+  </Package>
+</Wix>
